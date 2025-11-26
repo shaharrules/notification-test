@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Notification Permission Checker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Requested Script: Checks support and attempts to ask for permission immediately -->
+    <script>
+      (function() {
+        // Check if the browser supports notifications
+        if (!("Notification" in window)) {
+          alert("This browser does not support desktop notification");
+        } else {
+          alert("Notifications are supported.");
+          
+          // Check current permission status
+          if (Notification.permission === "granted") {
+            alert("Notification permission already granted.");
+          } else if (Notification.permission !== "denied") {
+            // Attempt to ask for permission. 
+            // Note: Modern browsers (Chrome, Edge, Safari) may block this request 
+            // if it is not triggered by a user gesture (like a button click).
+            Notification.requestPermission().then(function (permission) {
+              alert("Notification permission result:", permission);
+            });
+          }
+        }
+      })();
+    </script>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0"
+  }
+}
+</script>
+</head>
+  <body class="bg-gray-50 text-slate-900 antialiased">
+    <div id="root"></div>
+  </body>
+</html>

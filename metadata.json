@@ -1,0 +1,5 @@
+{
+  "name": "Notification Permission Checker",
+  "description": "A simple utility to check Web Notification API support and request permissions.",
+  "requestFramePermissions": []
+}
